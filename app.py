@@ -57,4 +57,7 @@ def chat(message, chat_history):
     )
     return response.text
 
-gr.ChatInterface(chat, title="بوت عبق للعطور").launch()
+gr.ChatInterface(chat, title="بوت عبق للعطور").launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860)),
+)
